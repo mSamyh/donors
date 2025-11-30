@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donor Details · Admin Dashboard</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .admin-detail-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .admin-detail-container {
+      background: #1a1a1a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    body.dark-mode .detail-header {
+      border-bottom-color: #333333;
+    }
+
+    .detail-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #667eea;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .detail-info h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.75rem;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .detail-info h1 {
+      color: #f0f0f0;
+    }
+
+    .detail-info p {
+      margin: 0.5rem 0;
+      color: #666666;
+      font-size: 0.95rem;
+    }
+
+    body.dark-mode .detail-info p {
+      color: #999999;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .detail-header {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .info-item {
+      background: #f9fafb;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      border-left: 3px solid #667eea;
+    }
+
+    body.dark-mode .info-item {
+      background: #252525;
+      border-left-color: #818cf8;
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      color: #666666;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    body.dark-mode .info-label {
+      color: #999999;
+    }
+
+    .info-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .info-value {
+      color: #f0f0f0;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 2rem 0 1rem 0;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 0.75rem;
+    }
+
+    body.dark-mode .section-title {
+      color: #f0f0f0;
+      border-bottom-color: #333333;
+    }
+
+    .donation-list {
+      margin-top: 1.5rem;
+    }
+
+    .donation-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: #f9fafb;
+      border-radius: 0.5rem;
+      margin-bottom: 0.75rem;
+      border-left: 4px solid #10b981;
+    }
+
+    body.dark-mode .donation-item {
+      background: #252525;
+      border-left-color: #34d399;
+    }
+
+    .donation-date {
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .donation-date {
+      color: #f0f0f0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      background: #f9fafb;
+      border-radius: 0.5rem;
+      color: #666666;
+    }
+
+    body.dark-mode .empty-state {
+      background: #252525;
+      color: #999999;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #1a1a1a;
+      font-size: 0.95rem;
+    }
+
+    body.dark-mode .form-group label {
+      color: #f0f0f0;
+    }
+
+    .form-group input {
+      padding: 0.75rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      background: white;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .form-group input {
+      background: #252525;
+      border-color: #333333;
+      color: #f0f0f0;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .add-donation-form {
+      background: #f0f4ff;
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #667eea;
+    }
+
+    body.dark-mode .add-donation-form {
+      background: #1e1b4b;
+      border-left-color: #818cf8;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .button-group {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .btn-primary, .btn-secondary, .btn-danger {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5a67d8;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #1a1a1a;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .header-nav a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .header-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .message {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .message.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    body.dark-mode .message.error {
+      background: #7f1d1d;
+      color: #fecaca;
+      border-color: #991b1b;
+    }
+
+    .message.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    body.dark-mode .message.success {
+      background: #166534;
+      color: #dcfce7;
+      border-color: #4ade80;
+    }
+
+    .message.hide {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <h1 class="admin-title">Donor Details</h1>
+    </div>
+  </header>
+
+  <div id="toastContainer" style="position: fixed; bottom: 1rem; right: 1rem; z-index: 2000; display: flex; flex-direction: column; gap: 0.5rem;"></div>
+
+  <main class="admin-container">
+    <div class="admin-detail-container">
+      <div class="header-nav">
+        <h2 style="margin: 0; font-size: 1.25rem;">Donor Information</h2>
+        <a href="admin.html">Back to Dashboard</a>
+      </div>
+
+      <div id="messageContainer" class="message hide"></div>
+
+      <div class="detail-header">
+        <div class="detail-avatar" id="detailAvatar">D</div>
+        <div class="detail-info">
+          <h1 id="detailName">Loading...</h1>
+          <p><strong>Blood Type:</strong> <span id="detailBloodType">--</span></p>
+          <p><strong>Mobile:</strong> <span id="detailMobile">--</span></p>
+          <p><strong>Status:</strong> <span id="detailStatus">--</span></p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">Location</div>
+          <div class="info-value" id="detailLocation">N/A</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Last Donation</div>
+          <div class="info-value" id="detailLastDonation">No record</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Total Donations</div>
+          <div class="info-value" id="detailTotalDonations">0</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Add Donation Record</h2>
+      <form class="add-donation-form" id="addDonationForm">
+        <div class="form-group">
+          <label for="donationDate">Donation Date</label>
+          <input type="date" id="donationDate" required />
+        </div>
+        <div class="button-group">
+          <button type="submit" class="btn-primary">Add Donation</button>
+          <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+        </div>
+      </form>
+
+      <h2 class="section-title">Donation History</h2>
+      <div id="donationHistory" class="donation-list">
+        <div class="empty-state">No donation records yet</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js"></script>
+  <script src="assets/js/supabase-client.js?v=fix-nocache"></script>
+  <script src="assets/js/admin-donor-detail.js?v=fix-client-caching"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register · Kulhudhuffushi Blood Donors</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .auth-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .auth-wrapper {
+      width: 100%;
+      max-width: 450px;
+      padding: 1rem;
+    }
+
+    .auth-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .auth-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #dc2626;
+      margin: 0 0 0.5rem 0;
+      text-align: center;
+    }
+
+    .auth-tagline {
+      font-size: 0.85rem;
+      color: #666666;
+      text-align: center;
+      margin: 0 0 1.5rem 0;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .form-grid input,
+    .form-grid select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      background: white;
+      color: #1a1a1a;
+      transition: all 0.2s ease;
+    }
+
+    .form-grid input:focus,
+    .form-grid select:focus {
+      outline: none;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    .btn-register {
+      width: 100%;
+      padding: 0.75rem;
+      background: #dc2626;
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-register:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-register:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      text-align: center;
+      font-weight: 500;
+      margin: 1rem 0;
+    }
+
+    .message.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .message.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .message.hide {
+      display: none;
+    }
+
+    .text-small {
+      font-size: 0.85rem;
+      color: #666666;
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    .text-center {
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    .text-center a {
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .text-center a:hover {
+      text-decoration: underline;
+    }
+
+    .loading {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #ffffff;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .otp-section {
+      display: none;
+    }
+
+    .otp-section.active {
+      display: block;
+    }
+
+    .otp-inputs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      justify-content: center;
+    }
+
+    .otp-input {
+      width: 50px;
+      height: 50px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      border: 2px solid #e5e7eb;
+      border-radius: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .otp-input:focus {
+      outline: none;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    .otp-input.filled {
+      border-color: #dc2626;
+    }
+
+    .otp-timer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #666666;
+      margin-bottom: 1rem;
+    }
+
+    .otp-timer.warning {
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    .resend-otp {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .resend-otp button {
+      background: none;
+      border: none;
+      color: #dc2626;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .resend-otp button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <h1 class="auth-logo">Register</h1>
+      <p class="auth-tagline">Create your blood donor account</p>
+      
+      <div id="registerMessage" class="message hide"></div>
+
+      <form id="registerForm" class="form-grid">
+        <label>
+          Full Name
+          <input type="text" id="registerName" placeholder="Your name" required />
+        </label>
+
+        <label>
+          Mobile Number
+          <input type="tel" id="registerMobile" placeholder="9XXXXXXX" required />
+        </label>
+
+        <label>
+          Email
+          <input type="email" id="registerEmail" placeholder="your@email.com" required />
+        </label>
+
+        <label>
+          Password
+          <input type="password" id="registerPassword" placeholder="At least 6 characters" required />
+        </label>
+
+        <label>
+          Blood Type
+          <select id="registerBloodType" required>
+            <option value="">Select blood type</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn-register">
+          <span id="btnText">Register</span>
+          <span class="loading" id="btnLoading"></span>
+        </button>
+      </form>
+
+      <p class="text-small">
+        By registering, you agree to provide your information for admin approval.
+      </p>
+
+      <p class="text-center">
+        Already have an account? <a href="login-user.html">Sign in here</a>
+      </p>
+
+      <p class="text-small" style="margin-top: 1.5rem; border-top: 1px solid #e5e7eb; padding-top: 1rem;">
+        Are you an admin? <a href="login-admin.html" style="color: #667eea;">Sign in as admin</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/telegram-admin-notify.js"></script>
+  <script src="assets/js/register.js"></script>
+</body>
+</html>

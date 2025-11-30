@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ · Kulhudhuffushi Blood Donors</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .faq-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .faq-container {
+      background: #1a1a1a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .faq-header h1 {
+      font-size: 2rem;
+      color: #1a1a1a;
+      margin: 0 0 0.5rem 0;
+    }
+
+    body.dark-mode .faq-header h1 {
+      color: #f0f0f0;
+    }
+
+    .faq-header p {
+      color: #666666;
+      font-size: 1rem;
+    }
+
+    body.dark-mode .faq-header p {
+      color: #999999;
+    }
+
+    .faq-category {
+      margin-bottom: 2rem;
+    }
+
+    .faq-category-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #dc2626;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #fecaca;
+    }
+
+    body.dark-mode .faq-category-title {
+      color: #ef4444;
+      border-bottom-color: #7f1d1d;
+    }
+
+    .faq-item {
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      background: #f9fafb;
+      border-radius: 0.5rem;
+      border-left: 4px solid #dc2626;
+    }
+
+    body.dark-mode .faq-item {
+      background: #252525;
+      border-left-color: #ef4444;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0 0 0.75rem 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    body.dark-mode .faq-question {
+      color: #f0f0f0;
+    }
+
+    .faq-question-toggle {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .faq-question-toggle.open {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      color: #666666;
+      line-height: 1.6;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    body.dark-mode .faq-answer {
+      color: #999999;
+    }
+
+    .faq-answer.open {
+      max-height: 1000px;
+    }
+
+    .faq-answer ul {
+      margin: 0.5rem 0 0 1.5rem;
+      padding: 0;
+    }
+
+    .faq-answer li {
+      margin-bottom: 0.25rem;
+    }
+
+    .header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .header-nav a {
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .header-nav a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .faq-container {
+        padding: 1.5rem;
+        margin: 1rem;
+      }
+
+      .faq-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .faq-item {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-section">
+        <img src="assets/images/logo.png" alt="Kulhudhuffushi Blood Donors" class="logo-icon" style="height: 60px; width: auto; object-fit: contain;" />
+        <div class="logo-text">
+          <h1 class="logo-title">Kulhudhuffushi</h1>
+          <p class="logo-tagline">Blood Donors Network</p>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="faq-container">
+      <div class="header-nav">
+        <h1 style="margin: 0;">Frequently Asked Questions</h1>
+        <a href="index.html">Back to Home</a>
+      </div>
+
+      <!-- REGISTRATION & ACCOUNT -->
+      <div class="faq-category">
+        <h2 class="faq-category-title">Registration & Account</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Do I need to register to request blood?</span>
+          </div>
+          <div class="faq-answer">
+            Yes. Even if you only need blood, you must register and get approved first. This helps us verify you and ensure safe matching.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>How long does approval take?</span>
+          </div>
+          <div class="faq-answer">
+            Usually 24 hours. You'll get an SMS when approved.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Can I change my blood type after registration?</span>
+          </div>
+          <div class="faq-answer">
+            Yes. Log in, go to Edit Profile, and change it. Admin will review the change.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Why do I need to provide my phone number?</span>
+          </div>
+          <div class="faq-answer">
+            It's used for SMS notifications about blood requests. Keep it updated!
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Can I register for someone else?</span>
+          </div>
+          <div class="faq-answer">
+            No. Each person must register with their own information.
+          </div>
+        </div>
+      </div>
+
+      <!-- DONATIONS & AVAILABILITY -->
+      <div class="faq-category">
+        <h2 class="faq-category-title">Donations & Availability</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>What's the 90-day rule?</span>
+          </div>
+          <div class="faq-answer">
+            You can safely donate blood once every 90 days (about 3 months). After 90 days from your last donation, you can donate again.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Why can't I toggle my availability status?</span>
+          </div>
+          <div class="faq-answer">
+            If the button is grayed out (⏳ Not Yet Eligible), you haven't waited 90 days since your last donation yet. Wait a few more days and it will be available.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>What if I'm sick or can't donate right now?</span>
+          </div>
+          <div class="faq-answer">
+            Just turn off your availability (⭕ Unavailable) and turn it back on when you're healthy and ready to donate.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Can I delete my donation history?</span>
+          </div>
+          <div class="faq-answer">
+            You can delete individual donations from your Edit Profile page, but we recommend keeping accurate records for your health tracking.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>What if I haven't donated yet?</span>
+          </div>
+          <div class="faq-answer">
+            Check the "🌟 First Time Donor" checkbox in your profile. First-time donors get priority in blood requests.
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOOD REQUESTS -->
+      <div class="faq-category">
+        <h2 class="faq-category-title">Blood Requests</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Can I request blood without registering?</span>
+          </div>
+          <div class="faq-answer">
+            No. You must be a registered and approved user to request blood.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>How many blood requests can I make?</span>
+          </div>
+          <div class="faq-answer">
+            You can make one request per blood type per day.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>What if I get more blood than I need?</span>
+          </div>
+          <div class="faq-answer">
+            Mark your request as FULFILLED. This notifies all interested donors that your blood need has been met. See the "Marking a Request as Fulfilled" section below.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>What does "Fulfilled" mean?</span>
+          </div>
+          <div class="faq-answer">
+            A fulfilled request means you've received the blood you needed. Once marked fulfilled, the request status changes to show it's complete. All interested donors are notified via SMS.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>How do I mark a request as fulfilled?</span>
+          </div>
+          <div class="faq-answer">
+            1. Go to "Blood Requests" page<br>
+            2. Find your request card<br>
+            3. Click the green "✔️ Fulfilled" button<br>
+            4. A confirmation popup will appear showing:<br>
+            &nbsp;&nbsp;• Your original request details<br>
+            &nbsp;&nbsp;• How many donors will be notified<br>
+            &nbsp;&nbsp;• A warning that this action cannot be undone<br>
+            5. Click "Mark as Fulfilled" to confirm<br>
+            6. All interested donors will be notified via SMS
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Can I undo a fulfilled status?</span>
+          </div>
+          <div class="faq-answer">
+            No. Once marked as fulfilled, the action cannot be reversed. Make sure you're certain before confirming.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Who gets notified when I fulfill a request?</span>
+          </div>
+          <div class="faq-answer">
+            All donors who responded to your blood request or showed interest will receive an SMS notification. The notification includes:
+            <ul>
+              <li>The blood type you needed</li>
+              <li>Units you requested</li>
+              <li>Urgency level</li>
+              <li>Hospital and location</li>
+              <li>Your name and contact info</li>
+              <li>Confirmation that the request was fulfilled</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Can admins also mark requests as fulfilled?</span>
+          </div>
+          <div class="faq-answer">
+            Yes. Admins can mark any blood request as fulfilled from the admin panel. This also sends SMS notifications to interested donors.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Which donors will be notified?</span>
+          </div>
+          <div class="faq-answer">
+            Only donors who:
+            <ul>
+              <li>Have your blood type</li>
+              <li>Are available (didn't turn off notifications)</li>
+              <li>Waited 90+ days since their last donation (or are first-time donors)</li>
+              <li>Are registered and approved</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Is my information private?</span>
+          </div>
+          <div class="faq-answer">
+            Your personal details are only shared with donors when you request blood. Your profile is visible in the donor list but only shows public information.
+          </div>
+        </div>
+      </div>
+
+      <!-- DONOR LIST & PROFILES -->
+      <div class="faq-category">
+        <h2 class="faq-category-title">Donor List & Profiles</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Why can I see some donors but not others?</span>
+          </div>
+          <div class="faq-answer">
+            You see donors who are eligible (waited 90 days or are first-time donors) and haven't turned off their availability. This list updates automatically.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>What does the 🌟 star mean next to a donor's name?</span>
+          </div>
+          <div class="faq-answer">
+            That person is a first-time donor. First-time donors get priority for blood requests.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Can I see other donors' donation history?</span>
+          </div>
+          <div class="faq-answer">
+            No. Donation history is private. Only donors see their own complete history.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Why is a donor grayed out in the list?</span>
+          </div>
+          <div class="faq-answer">
+            They're waiting to become eligible (haven't reached 90 days yet) and won't receive your blood request notification.
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS & SMS -->
+      <div class="faq-category">
+        <h2 class="faq-category-title">Notifications & SMS</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Will I definitely get an SMS when blood is requested?</span>
+          </div>
+          <div class="faq-answer">
+            You'll get an SMS if:
+            <ul>
+              <li>You have the requested blood type</li>
+              <li>You're available (didn't turn off notifications)</li>
+              <li>You waited 90+ days or are a first-time donor</li>
+              <li>Your phone number is correct</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>How fast is the notification?</span>
+          </div>
+          <div class="faq-answer">
+            Instantly! SMS is sent as soon as the request is submitted.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Can I disable SMS notifications?</span>
+          </div>
+          <div class="faq-answer">
+            Yes. Turn off your availability status (⭕ Unavailable) from your profile.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>I didn't get an SMS. Why?</span>
+          </div>
+          <div class="faq-answer">
+            Possible reasons:
+            <ul>
+              <li>You're not eligible yet (less than 90 days since donation)</li>
+              <li>Your availability is turned off</li>
+              <li>You don't have the requested blood type</li>
+              <li>Check your phone number is correct in your profile</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>What is a "Fulfilled" SMS notification?</span>
+          </div>
+          <div class="faq-answer">
+            When a blood request is marked as fulfilled, all interested donors receive an SMS notification letting them know the blood need has been met. This includes the original request details (blood type, units, urgency, location, hospital) and the fulfilled status.
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE & EDITING -->
+      <div class="faq-category">
+        <h2 class="faq-category-title">Profile & Editing</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>What's the difference between read-only and edit view?</span>
+          </div>
+          <div class="faq-answer">
+            Read-only view (default) shows your profile info nicely formatted. Click "Edit Profile" to make changes. Click "Cancel" to go back to read-only view.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Can I upload a profile picture?</span>
+          </div>
+          <div class="faq-answer">
+            Yes! In Edit Profile mode, click the camera icon on your avatar.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>What happens when I save changes?</span>
+          </div>
+          <div class="faq-answer">
+            Your profile updates immediately. Changes are saved to the system.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Can I delete my account?</span>
+          </div>
+          <div class="faq-answer">
+            Contact the admin. Your account can be deactivated if needed.
+          </div>
+        </div>
+      </div>
+
+      <!-- TROUBLESHOOTING -->
+      <div class="faq-category">
+        <h2 class="faq-category-title">Troubleshooting</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>I can't log in. What should I do?</span>
+          </div>
+          <div class="faq-answer">
+            Check your email and password are correct. Wait 24 hours if you just registered (for admin approval). Contact admin if still having issues.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>I see an error message. What does it mean?</span>
+          </div>
+          <div class="faq-answer">
+            The error message explains what went wrong. Common issues:
+            <ul>
+              <li>Missing required fields in forms</li>
+              <li>Invalid phone number format</li>
+              <li>Duplicate entry (already registered)</li>
+              <li>Network connection issue</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>The website looks strange on my phone.</span>
+          </div>
+          <div class="faq-answer">
+            Try:
+            <ul>
+              <li>Refresh the page</li>
+              <li>Rotate your phone</li>
+              <li>Use a different browser</li>
+              <li>Clear browser cache</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>How do I switch to dark mode?</span>
+          </div>
+          <div class="faq-answer">
+            If available, there's a dark mode toggle in the website settings. The site automatically detects your system preference.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>I donated but my profile didn't update.</span>
+          </div>
+          <div class="faq-answer">
+            Your donation updates when you edit your profile and click "Save Changes". The system doesn't track donations automatically - you must add them manually.
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT & SUPPORT -->
+      <div class="faq-category">
+        <h2 class="faq-category-title">Contact & Support</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>How do I contact an admin?</span>
+          </div>
+          <div class="faq-answer">
+            Look for contact information on the website homepage or in the footer.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Is my health information safe?</span>
+          </div>
+          <div class="faq-answer">
+            Yes. The system stores your information securely. Only essential details are shared with donors when you request blood.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-toggle">▼</span>
+            <span>Can I report a problem with the platform?</span>
+          </div>
+          <div class="faq-answer">
+            Yes. Contact the admin with details about the issue. Be specific about:
+            <ul>
+              <li>What you were doing</li>
+              <li>What went wrong</li>
+              <li>When it happened</li>
+              <li>What device/browser you used</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">Built with ❤️ to connect with donors</p>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ Toggle Functionality
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const faqItem = question.parentElement;
+        const answer = faqItem.querySelector('.faq-answer');
+        const toggle = question.querySelector('.faq-question-toggle');
+
+        // Close other open items
+        document.querySelectorAll('.faq-answer.open').forEach(openAnswer => {
+          if (openAnswer !== answer) {
+            openAnswer.classList.remove('open');
+            openAnswer.parentElement.querySelector('.faq-question-toggle').classList.remove('open');
+          }
+        });
+
+        // Toggle current item
+        answer.classList.toggle('open');
+        toggle.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

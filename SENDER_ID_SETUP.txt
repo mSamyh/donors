@@ -1,0 +1,26 @@
+=== MSGOWL SENDER ID SETUP ===
+
+Sender ID Registered: KFCDonors
+Status: PENDING APPROVAL (as of 2025-11-26)
+
+Edge Function Updated: send-blood-request-sms-msgowl (v5)
+- Using Sender ID: KFCDonors
+- Endpoint: https://rest.msgowl.com/messages
+- API Key: Configured in Supabase secrets
+
+NEXT STEPS:
+1. Check MsgOwl Console for approval status of "KFCDonors"
+2. Once status changes to "APPROVED", SMS will work automatically
+3. No code changes needed - just wait for approval
+
+SMS will be sent with format:
+- From: KFCDonors
+- To: Available donors with matching blood type
+- Message: Professional template with blood type, hospital, urgency, contact info
+
+TEST AFTER APPROVAL:
+1. Post a new blood request
+2. Check MsgOwl dashboard for SMS delivery status
+3. Donors should receive SMS within seconds
+
+Approval Timeline: Usually 5-30 minutes, sometimes up to 24 hours

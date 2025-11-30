@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Blood Requests · Admin · Kulhudhuffushi Blood Donors</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .admin-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    body.dark-mode .admin-header {
+      border-bottom-color: #333333;
+    }
+
+    .admin-header h1 {
+      margin: 0;
+      color: #1a1a1a;
+      font-size: 1.75rem;
+    }
+
+    body.dark-mode .admin-header h1 {
+      color: #f0f0f0;
+    }
+
+    .admin-nav {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-btn {
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #e5e7eb;
+      background: white;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .nav-btn {
+      background: #252525;
+      border-color: #333333;
+      color: #f0f0f0;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: #dc2626;
+      color: white;
+      border-color: #dc2626;
+    }
+
+    .requests-table {
+      background: white;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    body.dark-mode .requests-table {
+      background: #1a1a1a;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .table thead {
+      background: #f3f4f6;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    body.dark-mode .table thead {
+      background: #252525;
+      border-bottom-color: #333333;
+    }
+
+    .table th {
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #666666;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    body.dark-mode .table th {
+      color: #999999;
+    }
+
+    .table td {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .table td {
+      border-bottom-color: #333333;
+      color: #f0f0f0;
+    }
+
+    .table tbody tr:hover {
+      background: #f9fafb;
+    }
+
+    body.dark-mode .table tbody tr:hover {
+      background: #252525;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.35rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: capitalize;
+    }
+
+    .status-badge.open {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .status-badge.fulfilled {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-badge.cancelled {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .urgency-badge {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.35rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .urgency-badge.low {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .urgency-badge.medium {
+      background: #fef3c7;
+      color: #78350f;
+    }
+
+    .urgency-badge.high {
+      background: #fee2e2;
+      color: #7c2d12;
+    }
+
+    .urgency-badge.critical {
+      background: #7c2d12;
+      color: #fecaca;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      border: none;
+      border-radius: 0.3rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+
+    .btn-view {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-view:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-close {
+      background: #f59e0b;
+      color: white;
+    }
+
+    .btn-close:hover {
+      background: #d97706;
+    }
+
+    .btn-delete {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background: #dc2626;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .stat-card {
+      background: #1a1a1a;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #666666;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    body.dark-mode .stat-label {
+      color: #999999;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #dc2626;
+    }
+
+    .filter-section {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .filter-section {
+      background: #1a1a1a;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .filter-section h3 {
+      margin: 0 0 1rem 0;
+      color: #1a1a1a;
+      font-size: 1rem;
+    }
+
+    body.dark-mode .filter-section h3 {
+      color: #f0f0f0;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-group select {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      background: white;
+      color: #1a1a1a;
+      cursor: pointer;
+    }
+
+    body.dark-mode .filter-group select {
+      background: #252525;
+      border-color: #333333;
+      color: #f0f0f0;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #666666;
+    }
+
+    body.dark-mode .loading {
+      color: #999999;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="admin.html" class="logo-section">
+        <img src="assets/images/logo.png" alt="Kulhudhuffushi Blood Donors" class="logo-icon" style="height: 60px; width: auto; object-fit: contain;" />
+        <div class="logo-text">
+          <h1 class="logo-title">Kulhudhuffushi</h1>
+          <p class="logo-tagline">Blood Donors Network - Admin</p>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button id="logoutHeaderBtn" class="btn btn-logout-header">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <main class="admin-container">
+    <a href="admin.html" class="back-link">← Back to Admin Dashboard</a>
+
+    <div class="admin-header">
+      <h1>Blood Requests Management</h1>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Requests</div>
+        <div class="stat-value" id="totalRequests">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Open Requests</div>
+        <div class="stat-value" id="openRequests">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Fulfilled</div>
+        <div class="stat-value" id="fulfilledRequests">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cancelled</div>
+        <div class="stat-value" id="cancelledRequests">0</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-section">
+      <h3>Filter Requests</h3>
+      <div class="filter-group">
+        <select id="statusFilter" onchange="applyFilters()">
+          <option value="">All Status</option>
+          <option value="open">Open</option>
+          <option value="fulfilled">Fulfilled</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <select id="urgencyFilter" onchange="applyFilters()">
+          <option value="">All Urgency</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="critical">Critical</option>
+        </select>
+        <select id="bloodTypeFilter" onchange="applyFilters()">
+          <option value="">All Blood Types</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Requests Table -->
+    <div class="requests-table">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Blood Type</th>
+            <th>Units</th>
+            <th>Urgency</th>
+            <th>Hospital</th>
+            <th>Location</th>
+            <th>Requester</th>
+            <th>Contact</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="requestsTableBody">
+          <tr>
+            <td colspan="10" class="loading">Loading requests...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">Built with ❤️ to connect with donors</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js"></script>
+  <script src="assets/js/supabase-client.js?v=fix-nocache"></script>
+  <script src="assets/js/popup-utils.js"></script>
+  <script src="assets/js/admin-blood-requests.js?v=fix-client-caching"></script>
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard · Kulhudhuffushi Blood Donors</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .admin-header {
+      background: #667eea;
+      color: white;
+      padding: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .admin-header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid white;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-logout:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-admin-profile {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid white;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-admin-profile:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .admin-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #dc2626;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #666666;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .donors-table-container {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow-x: auto;
+    }
+
+    .donors-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .donors-table thead {
+      background: #f3f4f6;
+    }
+
+    .donors-table th {
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #1a1a1a;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .donors-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .donors-table tbody tr:hover {
+      background: #f9fafb;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-edit, .btn-delete {
+      padding: 0.4rem 0.8rem;
+      border: none;
+      border-radius: 0.35rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-edit {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-edit:hover {
+      background: #2563eb;
+    }
+
+    .btn-delete {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background: #dc2626;
+    }
+
+    .search-container {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-container input {
+      flex: 1;
+      padding: 0.75rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .search-container input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .btn-add-admin {
+      background: #667eea;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-add-admin:hover {
+      background: #5568d3;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+    }
+
+    .modal-header {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .form-group input, .form-group select {
+      padding: 0.75rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .modal-buttons button {
+      flex: 1;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-save {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-save:hover {
+      background: #5568d3;
+    }
+
+    .btn-cancel {
+      background: #e5e7eb;
+      color: #1a1a1a;
+    }
+
+    .btn-cancel:hover {
+      background: #d1d5db;
+    }
+
+    .message {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .message.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .message.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .message.hide {
+      display: none;
+    }
+
+    .visibility-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .chip-visible {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .chip-hidden {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .chip-muted {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .visibility-note {
+      font-size: 0.8rem;
+      color: #6b7280;
+      line-height: 1.3;
+    }
+
+    .visibility-note.muted {
+      color: #9ca3af;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: #666666;
+    }
+
+    .toast {
+      background: #333333;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      max-width: 400px;
+      font-size: 0.9rem;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+    }
+
+    .toast-show {
+      transform: translateX(0);
+    }
+
+    .toast-success {
+      background: #10b981;
+    }
+
+    .toast-error {
+      background: #ef4444;
+    }
+
+    .toast-info {
+      background: #3b82f6;
+    }
+
+    .btn-small {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+      border: none;
+      border-radius: 0.35rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #667eea;
+      border: 1px solid #667eea;
+    }
+
+    .btn-ghost:hover {
+      background: #f0f4ff;
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    #bulkActions[hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <h1 class="admin-title">Admin Dashboard</h1>
+      <div class="admin-actions">
+        <a href="donor-profile.html" class="btn-admin-profile" id="adminProfileBtn" title="My Profile">👤 My Profile</a>
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toastContainer" style="position: fixed; bottom: 1rem; right: 1rem; z-index: 2000; display: flex; flex-direction: column; gap: 0.5rem;"></div>
+
+  <!-- Confirm Dialog -->
+  <div id="confirmDialog" class="modal" hidden>
+    <div class="modal-content" style="max-width: 400px;">
+      <div class="modal-header" id="confirmTitle"></div>
+      <p id="confirmMessage" style="margin-bottom: 1.5rem; color: #666666;"></p>
+      <div class="modal-buttons">
+        <button type="button" class="btn-cancel" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn-save" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Donor Dialog -->
+  <div id="editDialog" class="modal" hidden>
+    <div class="modal-content">
+      <div class="modal-header">Edit Donor</div>
+      <form class="modal-form" id="editDonorForm">
+        <div class="form-group">
+          <label for="editDonorName">Name</label>
+          <input type="text" id="editDonorName" required />
+        </div>
+        <div class="form-group">
+          <label for="editDonorBloodType">Blood Type</label>
+          <select id="editDonorBloodType" required>
+            <option value="">Select blood type</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editDonorMobile">Mobile</label>
+          <input type="tel" id="editDonorMobile" required />
+        </div>
+        <div class="form-group">
+          <label for="editDonorLastDonated">Last Donation Date</label>
+          <input type="date" id="editDonorLastDonated" />
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn-save">Save Changes</button>
+          <button type="button" class="btn-cancel" id="editCancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <main class="admin-container">
+    <div id="messageContainer" class="message hide"></div>
+
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Donors</div>
+        <div class="stat-value" id="totalDonorsCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Added Today</div>
+        <div class="stat-value" id="addedTodayCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Recently Updated</div>
+        <div class="stat-value" id="recentlyUpdatedCount">0</div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <h2 class="section-title" style="margin-top: 0; margin-bottom: 0;">All Donors</h2>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/admin-blood-requests" class="btn-add-admin" style="background: #8b5cf6; text-decoration: none; display: inline-flex; align-items: center;">🩸 Blood Requests</a>
+        <button class="btn-add-admin" id="addDonorBtn" style="background: #10b981;">+ Add Donor</button>
+        <button class="btn-add-admin" id="exportBtn" style="background: #6b7280;">📥 Export CSV</button>
+        <button class="btn-add-admin" id="importBtn" style="background: #6b7280;">📤 Import CSV</button>
+        <button class="btn-add-admin" id="refreshBtn" style="background: #6b7280;">🔄 Refresh</button>
+        <button class="btn-add-admin" id="telegramSettingsBtn" style="background: #0ea5e9;">📱 Telegram</button>
+        <button class="btn-add-admin" id="addAdminAccountBtn">+ Add Admin</button>
+      </div>
+    </div>
+
+    <div class="search-container">
+      <input 
+        type="text" 
+        id="searchDonor" 
+        placeholder="Search donors by name, mobile, or blood type..."
+        aria-label="Search donors"
+      />
+    </div>
+
+    <div class="donors-table-container">
+      <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: center;">
+        <input
+          type="text"
+          id="tableSearch"
+          placeholder="Search by name, blood type, or mobile..."
+          style="flex: 1; padding: 0.75rem; border: 1px solid #e5e7eb; border-radius: 0.5rem;"
+        />
+        <select id="tableSort" style="padding: 0.75rem; border: 1px solid #e5e7eb; border-radius: 0.5rem;">
+          <option value="recent">Sort by Recent</option>
+          <option value="name">Sort by Name</option>
+          <option value="blood">Sort by Blood Type</option>
+        </select>
+      </div>
+
+      <div id="bulkActions" hidden style="display: flex; gap: 1rem; margin-bottom: 1.5rem; background: #f0f9ff; padding: 1rem; border-radius: 0.5rem; align-items: center;">
+        <span>Donors selected: <strong id="selectedCount">0</strong></span>
+        <button type="button" id="bulkDeleteBtn" class="btn-delete" style="margin-left: auto;">Delete Selected</button>
+        <button type="button" id="clearSelectionBtn" class="btn-cancel">Clear Selection</button>
+      </div>
+
+      <div id="donorsTableMessage" class="empty-state" style="display: none;"></div>
+
+      <table class="donors-table" id="donorsTable">
+        <thead>
+          <tr>
+            <th style="width: 50px;"><input type="checkbox" id="selectAllCheckbox" aria-label="Select all donors" /></th>
+            <th>Name</th>
+            <th>Blood Type</th>
+            <th>Mobile</th>
+            <th>Availability</th>
+            <th>Added</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="7" class="empty-state">Loading donors...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Edit Donor Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <div class="modal-header">Edit Donor</div>
+      <form class="modal-form" id="editForm">
+        <div class="form-group">
+          <label for="editName">Name</label>
+          <input type="text" id="editName" required />
+        </div>
+        <div class="form-group">
+          <label for="editBloodType">Blood Type</label>
+          <select id="editBloodType" required>
+            <option value="">Select blood type</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editMobile">Mobile</label>
+          <input type="tel" id="editMobile" required />
+        </div>
+        <div class="form-group">
+          <label for="editAtoll">Atoll</label>
+          <select id="editAtoll">
+            <option value="">Select atoll</option>
+            <option value="Ha.">Ha.</option>
+            <option value="Hdh.">Hdh.</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editIsland">Island</label>
+          <select id="editIsland">
+            <option value="">Select island</option>
+            <option value="Kulhudhuffushi">Kulhudhuffushi</option>
+            <option value="Nolhivaram">Nolhivaram</option>
+            <option value="Nolhivaranfaru">Nolhivaranfaru</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editLastDonated">Last Donation Date</label>
+          <input type="date" id="editLastDonated" />
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="editAvailability" />
+            Available to donate
+          </label>
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn-save">Save Changes</button>
+          <button type="button" class="btn-cancel" id="closeEditModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Donor Modal -->
+  <div class="modal" id="addDonorModal">
+    <div class="modal-content">
+      <div class="modal-header">Add New Donor</div>
+      <form class="modal-form" id="addDonorForm">
+        <div class="form-group">
+          <label for="donorName">Name</label>
+          <input type="text" id="donorName" placeholder="Donor name" required />
+        </div>
+        <div class="form-group">
+          <label for="donorBloodType">Blood Type</label>
+          <select id="donorBloodType" required>
+            <option value="">Select blood type</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="donorMobile">Mobile Number</label>
+          <input type="tel" id="donorMobile" placeholder="9XXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label for="donorAtoll">Atoll</label>
+          <select id="donorAtoll">
+            <option value="">Select atoll</option>
+            <option value="Ha.">Ha.</option>
+            <option value="Hdh.">Hdh.</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="donorIsland">Island</label>
+          <select id="donorIsland">
+            <option value="">Select island</option>
+            <option value="Kulhudhuffushi">Kulhudhuffushi</option>
+            <option value="Nolhivaram">Nolhivaram</option>
+            <option value="Nolhivaranfaru">Nolhivaranfaru</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="donorLastDonated">Last Donation Date</label>
+          <input type="date" id="donorLastDonated" />
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="donorAvailability" checked />
+            Available to donate
+          </label>
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn-save">Add Donor</button>
+          <button type="button" class="btn-cancel" id="closeAddDonorModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Admin Modal -->
+  <div class="modal" id="addAdminModal">
+    <div class="modal-content">
+      <div class="modal-header">Create Admin Account</div>
+      <form class="modal-form" id="addAdminForm">
+        <div class="form-group">
+          <label for="adminName">Name</label>
+          <input type="text" id="adminName" placeholder="Admin name" required />
+        </div>
+        <div class="form-group">
+          <label for="adminEmail">Email</label>
+          <input type="email" id="adminEmail" placeholder="admin@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="At least 6 characters" required />
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn-save">Create Admin</button>
+          <button type="button" class="btn-cancel" id="closeAddAdminModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Telegram Settings Modal - Simplified -->
+  <div class="modal" id="telegramSettingsModal">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">⚙️ Telegram Admin Setup</div>
+
+      <div style="padding: 1.5rem;">
+        <!-- Step 1: Bot Token -->
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Step 1: Bot Token</label>
+          <input
+            type="text"
+            id="botTokenInput"
+            placeholder="Paste your bot token here"
+            style="width: 100%; padding: 0.75rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; box-sizing: border-box; margin-bottom: 0.5rem; font-size: 0.875rem;"
+          />
+          <small style="color: #6b7280; display: block;">Example: 7330753390:AAHDWP4xYBioFk_v9s-hD_M_YpeBLbL7dts</small>
+        </div>
+
+        <!-- Step 2: Chat ID -->
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Step 2: Your Chat ID</label>
+          <input
+            type="text"
+            id="chatIdInput"
+            placeholder="Your Telegram chat ID"
+            style="width: 100%; padding: 0.75rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; box-sizing: border-box; margin-bottom: 0.5rem; font-size: 0.875rem;"
+          />
+          <small style="color: #6b7280; display: block;">Example: 344459533</small>
+        </div>
+
+        <!-- Step 3: Admin Name (Optional) -->
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Step 3: Your Name (Optional)</label>
+          <input
+            type="text"
+            id="adminUsernameInput"
+            placeholder="Your name or username"
+            style="width: 100%; padding: 0.75rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; box-sizing: border-box; margin-bottom: 0.5rem; font-size: 0.875rem;"
+          />
+        </div>
+
+        <!-- Status Message -->
+        <div id="setupStatus" style="padding: 0.75rem; border-radius: 0.5rem; display: none; margin-bottom: 1rem; font-size: 0.875rem;">
+        </div>
+
+        <!-- Configured Admins List -->
+        <div id="configuredAdminsList" style="margin-bottom: 1.5rem; padding: 1rem; background: #f9fafb; border-radius: 0.5rem;">
+          <div style="font-weight: 600; margin-bottom: 0.75rem; font-size: 0.875rem;">📱 Configured Admins:</div>
+          <div id="chatIdsList" style="font-size: 0.875rem;">
+            <div style="color: #9ca3af;">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-buttons" style="justify-content: space-between; padding: 1rem 1.5rem;">
+        <button type="button" id="testSaveBtn" class="btn-save" style="flex: 1; margin-right: 0.5rem;">🧪 Test & Save</button>
+        <button type="button" id="closeTelegramModal" class="btn-cancel" style="flex: 1; margin-left: 0.5rem;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for CSV import -->
+  <input type="file" id="importFile" accept=".csv" style="display: none;" />
+
+  <!-- Activity Log section (hidden by default, can be added to admin panel later) -->
+  <div id="activityLog" style="display: none;"></div>
+
+  <!-- Add Donor Message -->
+  <div id="addDonorMessage" style="display: none; margin-bottom: 1.5rem; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem;"></div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js?v=1732813600"></script>
+  <script src="assets/js/supabase-client.js?v=fix-nocache"></script>
+  <script src="assets/js/popup-utils.js?v=1732813600"></script>
+  <script src="assets/js/session.js?v=1732813600"></script>
+  <script src="assets/js/telegram-admin-notify.js?v=1732813600"></script>
+  <script src="assets/js/telegram-admin-settings.js?v=1732813600"></script>
+  <script src="assets/js/admin.js?v=fix-client-caching"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+.env.production.local
+
+# API Keys and credentials
+*.key
+*.pem
+.mcp.json
+.mcp.local.json
+
+# Claude Code settings
+.claude/settings.local.json
+.claude/secrets.json
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build output
+dist/
+build/
+out/
+
+# Dependencies
+package-lock.json
+yarn.lock
+
+# OS files
+Thumbs.db
+.DS_Store
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Local testing files
+test-credentials.json
+local-config.js
+debug.log
+
+# Netlify/Vercel environment files
+.netlify/env.example
+.vercel/
+
+# Git history backups (from cleanup)
+.git-backup/

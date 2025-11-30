@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile · Kulhudhuffushi Blood Donors</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .profile-container {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .profile-container {
+      background: #1a1a1a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    body.dark-mode .profile-header {
+      border-bottom-color: #333333;
+    }
+
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #dc2626;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .profile-info h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.5rem;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .profile-info h1 {
+      color: #f0f0f0;
+    }
+
+    .profile-info p {
+      margin: 0.25rem 0;
+      color: #666666;
+      font-size: 0.95rem;
+    }
+
+    body.dark-mode .profile-info p {
+      color: #999999;
+    }
+
+    .profile-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #1a1a1a;
+      font-size: 0.95rem;
+    }
+
+    body.dark-mode .form-group label {
+      color: #f0f0f0;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.75rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      background: white;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .form-group input,
+    body.dark-mode .form-group select {
+      background: #252525;
+      border-color: #333333;
+      color: #f0f0f0;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    body.dark-mode .form-group input:focus,
+    body.dark-mode .form-group select:focus {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    .form-group.checkbox {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .form-group.checkbox input {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .form-group.checkbox label {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .help-text {
+      font-size: 0.85rem;
+      color: #666666;
+      margin-top: 0.25rem;
+    }
+
+    body.dark-mode .help-text {
+      color: #999999;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn-save,
+    .btn-logout {
+      flex: 1;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-save {
+      background: #dc2626;
+      color: white;
+    }
+
+    .btn-save:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-save:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-logout {
+      background: #e5e7eb;
+      color: #1a1a1a;
+      border: 1px solid #d1d5db;
+    }
+
+    body.dark-mode .btn-logout {
+      background: #252525;
+      color: #f0f0f0;
+      border-color: #333333;
+    }
+
+    .btn-logout:hover {
+      background: #d1d5db;
+    }
+
+    body.dark-mode .btn-logout:hover {
+      background: #333333;
+    }
+
+    .message {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .message.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    body.dark-mode .message.error {
+      background: #7f1d1d;
+      color: #fecaca;
+      border-color: #991b1b;
+    }
+
+    .message.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    body.dark-mode .message.success {
+      background: #166534;
+      color: #dcfce7;
+      border-color: #4ade80;
+    }
+
+    .message.hide {
+      display: none;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #ffffff;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .header-nav a {
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .header-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-edit {
+      background: #0ea5e9;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-edit:hover {
+      background: #0284c7;
+    }
+
+    .btn-cancel {
+      background: #e5e7eb;
+      color: #1a1a1a;
+      padding: 0.75rem 1.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-cancel:hover {
+      background: #d1d5db;
+    }
+
+    body.dark-mode .btn-cancel {
+      background: #252525;
+      color: #f0f0f0;
+      border-color: #333333;
+    }
+
+    body.dark-mode .btn-cancel:hover {
+      background: #333333;
+    }
+
+    .read-only-view {
+      display: none;
+    }
+
+    .read-only-view.active {
+      display: block;
+    }
+
+    .edit-view {
+      display: none;
+    }
+
+    .edit-view.active {
+      display: block;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-card {
+      background: #f9fafb;
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      border-left: 4px solid #dc2626;
+    }
+
+    body.dark-mode .info-card {
+      background: #252525;
+      border-left-color: #ef4444;
+    }
+
+    .info-label {
+      font-size: 0.85rem;
+      color: #666666;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    body.dark-mode .info-label {
+      color: #999999;
+    }
+
+    .info-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .info-value {
+      color: #f0f0f0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 400px;
+      width: 90%;
+      animation: slideIn 0.3s ease;
+    }
+
+    body.dark-mode .modal-content {
+      background: #1a1a1a;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+    }
+
+    body.dark-mode .modal-header {
+      color: #f0f0f0;
+    }
+
+    .modal-content p {
+      color: #666666;
+      line-height: 1.5;
+    }
+
+    body.dark-mode .modal-content p {
+      color: #999999;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-section">
+        <img src="assets/images/logo.png" alt="Kulhudhuffushi Blood Donors" class="logo-icon" style="height: 60px; width: auto; object-fit: contain;" />
+        <div class="logo-text">
+          <h1 class="logo-title">Kulhudhuffushi</h1>
+          <p class="logo-tagline">Blood Donors Network</p>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div id="loadingOverlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.95); display: flex; align-items: center; justify-content: center; z-index: 9999;">
+    <div style="text-align: center;">
+      <div style="width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: #dc2626; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+      <p style="color: #666666; font-size: 0.95rem;">Loading your profile...</p>
+    </div>
+  </div>
+
+  <style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+
+  <main class="container">
+    <div class="profile-container">
+      <div class="header-nav">
+        <a href="index.html">Back to Donors</a>
+      </div>
+
+      <div id="messageContainer" class="message hide"></div>
+
+      <!-- READ-ONLY VIEW -->
+      <div id="readOnlyView" class="read-only-view active">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 1.5rem;">
+          <button type="button" id="editBtn" class="btn-edit">
+            <span>✏️ Edit Profile</span>
+          </button>
+        </div>
+
+        <div class="profile-header">
+          <div style="position: relative;">
+            <div id="profileAvatar" style="width: 80px; height: 80px; border-radius: 50%; background: #dc2626; color: white; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; flex-shrink: 0;">
+              <span id="profileAvatarText">D</span>
+              <img id="profilePicture" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; position: absolute; display: none;" alt="Profile picture" />
+            </div>
+          </div>
+          <div class="profile-info">
+            <h1 id="profileName">Loading...</h1>
+            <p><strong>Blood Type:</strong> <span id="profileBloodType">--</span></p>
+            <p><strong>Status:</strong> <span id="profileStatus">--</span></p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-label">Last Donation</div>
+            <div class="info-value" id="readOnlyLastDonation">—</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label">Total Donations</div>
+            <div class="info-value" id="readOnlyTotalDonations">0</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label">Mobile Number</div>
+            <div class="info-value" id="readOnlyMobile">—</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label">Location</div>
+            <div class="info-value" id="readOnlyLocation">—</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label">Joined</div>
+            <div class="info-value" id="readOnlyJoined">—</div>
+          </div>
+        </div>
+
+        <div style="padding: 1.5rem; background: #f9fafb; border-radius: 0.5rem; border: 1px solid #e5e7eb; margin-bottom: 2rem;">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <button type="button" id="readOnlyToggleDisplay" style="padding: 0.75rem 1.5rem; border: none; border-radius: 0.5rem; font-weight: 600; cursor: default; font-size: 1rem; transition: all 0.3s ease; background: #10b981; color: white;" disabled>
+              <span id="readOnlyToggleText">🟢 Available</span>
+            </button>
+            <p id="readOnlyAvailabilityMessage" class="help-text" style="margin: 0; color: #666666; flex: 1;"></p>
+          </div>
+        </div>
+
+        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #e5e7eb;">
+          <h2 style="margin: 0 0 1.5rem 0; font-size: 1.5rem; color: #1a1a1a;">Donation History</h2>
+          <div id="readOnlyDonationHistory" style="min-height: 100px;">
+            <div class="empty-state" style="text-align: center; padding: 2rem; color: #666666;">Loading donation history...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDIT VIEW -->
+      <div id="editView" class="edit-view">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 1.5rem;">
+          <button type="button" id="cancelEditBtn" class="btn-cancel">Cancel</button>
+        </div>
+
+        <div class="profile-header">
+          <div style="position: relative;">
+            <div id="profileAvatarEdit" style="width: 80px; height: 80px; border-radius: 50%; background: #dc2626; color: white; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; border: 3px solid #dc2626; flex-shrink: 0;" onclick="document.getElementById('pictureInput').click();">
+              <span id="profileAvatarTextEdit">D</span>
+              <img id="profilePictureEdit" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; position: absolute; display: none;" alt="Profile picture" />
+            </div>
+            <label for="pictureInput" style="position: absolute; bottom: 0; right: 0; background: #dc2626; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; border: 2px solid white;">📷</label>
+            <input type="file" id="pictureInput" accept="image/*" style="display: none;" />
+          </div>
+          <div class="profile-info">
+            <h1 id="profileNameEdit">Loading...</h1>
+            <p><strong>Blood Type:</strong> <span id="profileBloodTypeEdit">--</span></p>
+            <p><strong>Status:</strong> <span id="profileStatusEdit">--</span></p>
+          </div>
+        </div>
+
+        <form id="profileForm" class="profile-form">
+        <div class="form-group">
+          <label for="donorName">Full Name</label>
+          <input type="text" id="donorName" placeholder="Your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="donorBloodType">Blood Type</label>
+          <select id="donorBloodType" required>
+            <option value="">Select blood type</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contactNo">Mobile Number</label>
+          <input type="tel" id="contactNo" placeholder="Your phone number" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="donorAtoll">Atoll</label>
+            <select id="donorAtoll">
+              <option value="">-- Select Atoll --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="donorIsland">Island</label>
+            <select id="donorIsland">
+              <option value="">-- Select Island --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lastDonationDate">Last Donation Date</label>
+          <input type="date" id="lastDonationDate" />
+          <p class="help-text">Leave blank if you haven't donated. Date must be equal to or after your previous donation date. When you save, this date will be added to your donation history and your availability will be automatically calculated.</p>
+        </div>
+
+        <div class="form-group checkbox">
+          <input type="checkbox" id="isFirstTimeDonor" />
+          <label for="isFirstTimeDonor">🌟 First Time Donor (Mark if you have never donated before)</label>
+          <p class="help-text">Check this box if this is your first time donating. This will prioritize you for blood requests. Once you add a donation date, this option will be disabled.</p>
+        </div>
+
+        <div style="padding: 1.5rem; background: #f9fafb; border-radius: 0.5rem; border: 1px solid #e5e7eb;">
+          <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+            <button type="button" id="isAvailableToggle" style="padding: 0.75rem 1.5rem; border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer; font-size: 1rem; transition: all 0.3s ease; background: #10b981; color: white;" aria-label="Toggle availability">
+              <span id="availabilityToggleText">🟢 Available</span>
+            </button>
+            <p id="availabilityMessage" class="help-text" style="margin: 0; color: #666666; flex: 1;"></p>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn-save" id="saveBtn">
+            <span id="saveBtnText">Save Changes</span>
+            <span class="loading" id="saveBtnLoading" style="display: none;"></span>
+          </button>
+          <button type="button" class="btn-logout" id="logoutBtn">Logout</button>
+        </div>
+        <!-- Donation History Section -->
+        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #e5e7eb;">
+          <h2 style="margin: 0 0 1.5rem 0; font-size: 1.5rem; color: #1a1a1a;">Donation History</h2>
+
+          <div id="donationHistory" style="min-height: 100px;">
+            <div class="empty-state" style="text-align: center; padding: 2rem; color: #666666;">Loading donation history...</div>
+          </div>
+        </div>
+      </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirmation Dialog -->
+  <div id="confirmDialog" class="modal" hidden>
+    <div class="modal-content">
+      <div class="modal-header" id="confirmTitle"></div>
+      <p id="confirmMessage" style="margin-bottom: 1.5rem; color: #666666;"></p>
+      <div style="display: flex; gap: 1rem;">
+        <button type="button" class="btn-logout" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn-save" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">Built with ❤️ to connect with donors</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js"></script>
+  <script src="assets/js/supabase-client.js?v=fix-nocache"></script>
+  <script src="assets/js/session.js"></script>
+  <script src="assets/js/telegram-admin-notify.js"></script>
+  <script src="assets/js/profile.js?v=availability-donation-fix-20251129"></script>
+</body>
+</html>

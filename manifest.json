@@ -1,0 +1,91 @@
+{
+  "name": "Kulhudhuffushi Blood Donors Network",
+  "short_name": "Blood Donors",
+  "description": "Find available blood donors in Kulhudhuffushi. Post urgent blood requests and connect with donors instantly.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#dc2626",
+  "background_color": "#ffffff",
+  "categories": ["health", "medical"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "assets/images/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/images/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/images/screenshot-1.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "assets/images/screenshot-2.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Post Blood Request",
+      "short_name": "Request",
+      "description": "Post an urgent blood request",
+      "url": "/blood-request.html",
+      "icons": [
+        {
+          "src": "assets/images/favicon.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "View Blood Requests",
+      "short_name": "Requests",
+      "description": "See active blood requests",
+      "url": "/blood-requests.html",
+      "icons": [
+        {
+          "src": "assets/images/favicon.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Register as Donor",
+      "short_name": "Register",
+      "description": "Become a blood donor",
+      "url": "/register.html",
+      "icons": [
+        {
+          "src": "assets/images/favicon.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5, user-scalable=yes" />
+  <meta name="description" content="Find available blood donors in Kulhudhuffushi. Post urgent blood requests and connect with donors instantly." />
+  <meta name="theme-color" content="#dc2626" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Blood Donors" />
+  <meta name="apple-mobile-web-app-icon" href="assets/images/favicon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="msapplication-TileColor" content="#dc2626" />
+  <meta name="msapplication-config" content="browserconfig.xml" />
+  <meta name="format-detection" content="telephone=yes" />
+
+  <title>Kulhudhuffushi Blood Donors</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/favicon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-section">
+        <img src="assets/images/logo.png?v=20251128" alt="Kulhudhuffushi Blood Donors" class="logo-icon" style="height: 60px; width: auto; object-fit: contain;" />
+        <div class="logo-text">
+          <h1 class="logo-title">Kulhudhuffushi</h1>
+          <p class="logo-tagline">Blood Donors Network</p>
+        </div>
+      </a>
+      <div class="header-actions">
+        <div id="userProfileSection" style="display: none; display: flex; align-items: center; gap: 1rem;">
+          <a href="#" class="profile-avatar-btn" id="profileAvatarBtn" title="My Profile">
+            <span id="profileAvatarText" style="width: 40px; height: 40px; border-radius: 50%; background: #dc2626; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; cursor: pointer;">D</span>
+          </a>
+          <button id="logoutHeaderBtn" class="btn btn-logout-header">Logout</button>
+        </div>
+        <div id="guestActionsSection">
+          <a href="login-user.html" class="btn btn-login">Login</a>
+          <a href="register.html" class="btn btn-register">Become a Donor</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <main class="container main-content">
+
+    <!-- Blood Type Filter Section -->
+    <section class="filter-section">
+      <div class="filter-buttons-container">
+        <button class="filter-btn filter-btn-active" data-filter="">HOME</button>
+        <button class="filter-btn" data-filter="A+">A+</button>
+        <button class="filter-btn" data-filter="A-">A-</button>
+        <button class="filter-btn" data-filter="B+">B+</button>
+        <button class="filter-btn" data-filter="B-">B-</button>
+        <button class="filter-btn" data-filter="AB+">AB+</button>
+        <button class="filter-btn" data-filter="AB-">AB-</button>
+        <button class="filter-btn" data-filter="O+">O+</button>
+        <button class="filter-btn" data-filter="O-">O-</button>
+      </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          class="input"
+          placeholder="Search by name or mobile..."
+          autocomplete="off"
+          aria-label="Search donors by name or mobile number"
+        />
+        <button id="clearSearchBtn" class="clear-search-btn" title="Clear search" aria-label="Clear search input">✕</button>
+        <div id="searchHistory" class="search-history"></div>
+      </div>
+    </section>
+
+    <!-- Blood Request CTA -->
+    <section class="announcement">
+      <div class="announcement-content">
+        <div class="announcement-icon">🆘</div>
+        <div class="announcement-text">
+          <p class="announcement-title">Need Blood?</p>
+          <p class="announcement-description">
+            If you or someone you know needs blood urgently, post a request and we'll notify available donors in your area immediately.
+          </p>
+          <div class="announcement-contact">
+            <a href="blood-request.html" style="color: #dc2626; font-weight: 600; text-decoration: underline;">Request for Blood →</a>
+            <a href="blood-requests.html" style="color: #666666; font-weight: 600; text-decoration: underline; margin-left: 1.5rem;">View Requests →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="statusArea" class="status-area"></section>
+    <section id="donorTable" class="donor-table-container">
+      <!-- Donor table will be injected here -->
+    </section>
+
+    <section id="beADonorAnnouncement" class="announcement">
+      <div class="announcement-content">
+        <div class="announcement-icon">📢</div>
+        <div class="announcement-text">
+          <p class="announcement-title">Be a Donor</p>
+          <p class="announcement-description">
+            Register now to be listed as a blood donor and help save lives in your community.
+          </p>
+          <div class="announcement-contact">
+            <a href="register.html" style="color: #b45309; font-weight: 600; text-decoration: underline;">Register here →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pagination" class="pagination">
+      <span id="donorCount" class="donor-count"></span>
+      <div id="pageNumbers" class="page-numbers"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">Built with ❤️ to connect with donors</p>
+      <p style="margin-top: 0.5rem; text-align: center;"><a href="faq.html" style="font-size: 0.85rem; color: #666666; text-decoration: none;">FAQ</a></p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js?v=aligned-eligibility"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/donor-leaderboard.js?v=badges-only-20251129"></script>
+  <script src="assets/js/popup-utils.js"></script>
+  <script src="assets/js/app.js?v=20251128-006"></script>
+  <script>
+    // Register Service Worker for offline support
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('assets/js/sw.js').catch((error) => {
+        console.log('Service Worker registration failed:', error);
+      });
+    }
+  </script>
+</body>
+</html>

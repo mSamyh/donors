@@ -1,0 +1,397 @@
+================================================================================
+                   KULHUDHUFFUSHI BLOOD DONORS NETWORK
+                           QUICK START GUIDE
+                 Connecting Blood Donors and Recipients
+================================================================================
+
+TABLE OF CONTENTS
+================================================================================
+1. WHAT IS THIS PLATFORM?
+2. GETTING STARTED
+3. FOR DONORS
+4. FOR PEOPLE WHO NEED BLOOD
+5. FAQ
+
+================================================================================
+1. WHAT IS THIS PLATFORM?
+================================================================================
+
+This platform helps people in Kulhudhuffushi find blood donors quickly when they
+need blood. If you're a donor, you can register and help save lives. If you need
+blood, you can request it through registered users, and available donors will be
+notified immediately via SMS.
+
+KEY FEATURES:
+• Register as a blood donor in minutes
+• Manage your donation history
+• Control when you're available to donate
+• Get SMS notifications when blood is needed
+• View all available donors in your area
+• Quick blood requests with instant SMS notifications
+
+================================================================================
+2. GETTING STARTED
+================================================================================
+
+STEP 1: ACCESSING THE PLATFORM
+===============================
+1. Open your web browser
+2. Go to the Kulhudhuffushi Blood Donors website
+3. You'll see a list of registered donors on the home page
+
+STEP 2: REGISTER (REQUIRED FOR BOTH DONORS AND REQUESTERS)
+===========================================================
+1. Click "Register as Donor" button
+2. Fill in the form:
+   • Full Name (your name)
+   • Blood Type (O+, O-, A+, A-, B+, B-, AB+, AB-)
+   • Mobile Number (for SMS notifications)
+   • Atoll (select your atoll)
+   • Island (auto-selected based on atoll)
+3. Click "Register"
+4. Wait for admin approval
+   • Admin will check your details
+   • You'll get an SMS when approved (usually within 24 hours)
+
+STEP 3: LOGIN
+=============
+1. Click "Login" button
+2. Enter your email and password
+3. Click "Login"
+
+STEP 4: YOUR PROFILE
+====================
+After logging in, click "My Profile" button at the top to see your profile with:
+• Your basic information (name, blood type, phone, location)
+• Total number of donations
+• Last donation date
+• Your availability status
+• Your donation history
+
+================================================================================
+3. FOR DONORS
+================================================================================
+
+VIEWING YOUR PROFILE
+====================
+Your profile shows:
+• Personal information (name, blood type, phone, location)
+• Total donations count
+• Last time you donated
+• Your availability status (🟢 Available or ⭕ Unavailable)
+• Complete list of all your donations
+
+EDITING YOUR PROFILE
+====================
+Click "Edit Profile" button to:
+• Change your name or blood type
+• Update your phone number or location
+• Upload a profile picture (click camera icon)
+
+THE 90-DAY RULE
+===============
+You can donate blood once every 90 days (about 3 months). Here's how it works:
+
+• After you donate: You must wait 90 days before donating again
+• When 90 days pass: You automatically become "Available" in the donor list
+• You stay Available until you donate again
+
+AVAILABILITY STATUS
+===================
+This shows whether you want to receive blood request notifications:
+
+🟢 AVAILABLE
+- You will receive SMS notifications when blood is needed
+- You can change this anytime from your profile
+
+⭕ UNAVAILABLE
+- You won't receive SMS notifications
+- Click the button to switch back to Available
+
+⏳ NOT YET ELIGIBLE
+- You haven't waited 90 days since your last donation yet
+- Can't be marked Available until the waiting period is over
+- Button is disabled (grayed out)
+
+MANAGING DONATIONS
+==================
+In Edit Profile mode, you can:
+
+ADD A DONATION
+1. Click "Edit Profile"
+2. Enter the date you donated in "Last Donation Date" field
+3. Click "Save Changes"
+4. The donation is added to your history
+
+DELETE A DONATION
+1. Click "Edit Profile"
+2. Click the red "Delete" button next to any donation
+3. Confirm deletion
+4. The donation is removed
+
+FIRST-TIME DONOR CHECKBOX
+=========================
+If you've never donated before:
+1. Check the "🌟 First Time Donor" checkbox
+2. First-time donors get priority in blood requests
+3. This box automatically unchecks when you add a donation date
+
+================================================================================
+4. FOR PEOPLE WHO NEED BLOOD
+================================================================================
+
+REQUESTING BLOOD
+================
+You must be registered and approved first. Then:
+
+1. Log in to your account
+2. Click "Request Blood" button
+3. Fill in the form:
+   • Blood Type (what type you need)
+   • Units Needed (how many units)
+   • Urgency Level (Low, Medium, High, Critical)
+   • Your Name
+   • Your Phone Number
+   • Hospital Name
+   • Location (island where you are)
+   • Reason for request (optional)
+   • Additional notes (optional)
+4. Click "Submit Request"
+
+WHAT HAPPENS NEXT
+=================
+• Your request is posted immediately
+• SMS notifications are sent to all available donors with that blood type
+• Available donors will receive your phone number and hospital details
+• Donors can contact you directly to help
+• Your request stays open until you get the blood you need
+
+ELIGIBILITY
+===========
+Only donors who meet ALL these conditions receive your request:
+
+✓ Have your blood type
+✓ Approved by admin
+✓ Last donation was 90+ days ago (OR first-time donors)
+✓ Have NOT turned off their availability status
+✓ Are registered in the system
+
+================================================================================
+5. FAQ
+================================================================================
+
+REGISTRATION & ACCOUNT
+======================
+
+Q: Do I need to register to request blood?
+A: Yes. Even if you only need blood, you must register and get approved first.
+   This helps us verify you and ensure safe matching.
+
+Q: How long does approval take?
+A: Usually 24 hours. You'll get an SMS when approved.
+
+Q: Can I change my blood type after registration?
+A: Yes. Log in, go to Edit Profile, and change it. Admin will review the change.
+
+Q: Why do I need to provide my phone number?
+A: It's used for SMS notifications about blood requests. Keep it updated!
+
+Q: Can I register for someone else?
+A: No. Each person must register with their own information.
+
+DONATIONS & AVAILABILITY
+=========================
+
+Q: What's the 90-day rule?
+A: You can safely donate blood once every 90 days (about 3 months). After 90
+   days from your last donation, you can donate again.
+
+Q: Why can't I toggle my availability status?
+A: If the button is grayed out (⏳ Not Yet Eligible), you haven't waited 90 days
+   since your last donation yet. Wait a few more days and it will be available.
+
+Q: What if I'm sick or can't donate right now?
+A: Just turn off your availability (⭕ Unavailable) and turn it back on when
+   you're healthy and ready to donate.
+
+Q: Can I delete my donation history?
+A: You can delete individual donations from your Edit Profile page, but we
+   recommend keeping accurate records for your health tracking.
+
+Q: What if I haven't donated yet?
+A: Check the "🌟 First Time Donor" checkbox in your profile. First-time donors
+   get priority in blood requests.
+
+BLOOD REQUESTS
+==============
+
+Q: Can I request blood without registering?
+A: No. You must be a registered and approved user to request blood.
+
+Q: How many blood requests can I make?
+A: You can make one request per blood type per day.
+
+Q: What if I get more blood than I need?
+A: Mark your request as FULFILLED. This notifies all interested donors that your
+   blood need has been met. See "Marking a Request as Fulfilled" below.
+
+MARKING A REQUEST AS FULFILLED
+==============================
+
+Q: What does "Fulfilled" mean?
+A: A fulfilled request means you've received the blood you needed. Once marked
+   fulfilled, the request status changes to show it's complete.
+
+Q: How do I mark a request as fulfilled?
+A: 1. Go to "Blood Requests" page
+   2. Find your request card
+   3. Click the green "✔️ Fulfilled" button
+   4. A confirmation popup will appear showing:
+      - Your original request details
+      - How many donors will be notified
+      - A warning that this action cannot be undone
+   5. Click "Mark as Fulfilled" to confirm
+   6. All interested donors will be notified via SMS
+
+Q: Can I undo a fulfilled status?
+A: No. Once marked as fulfilled, the action cannot be reversed. Make sure you're
+   certain before confirming.
+
+Q: Who gets notified when I fulfill a request?
+A: All donors who responded to your blood request or showed interest will receive
+   an SMS notification. The notification includes:
+   • The blood type you needed
+   • Units you requested
+   • Urgency level
+   • Hospital and location
+   • Your name and contact info
+   • Confirmation that the request was fulfilled
+
+Q: Can admins also mark requests as fulfilled?
+A: Yes. Admins can mark any blood request as fulfilled from the admin panel. This
+   also sends SMS notifications to interested donors.
+
+Q: Which donors will be notified?
+A: Only donors who:
+   • Have your blood type
+   • Are available (didn't turn off notifications)
+   • Waited 90+ days since their last donation (or are first-time donors)
+   • Are registered and approved
+
+Q: Is my information private?
+A: Your personal details are only shared with donors when you request blood.
+   Your profile is visible in the donor list but only shows public information.
+
+DONOR LIST & PROFILES
+=====================
+
+Q: Why can I see some donors but not others?
+A: You see donors who are eligible (waited 90 days or are first-time donors) and
+   haven't turned off their availability. This list updates automatically.
+
+Q: What does the 🌟 star mean next to a donor's name?
+A: That person is a first-time donor. First-time donors get priority for blood
+   requests.
+
+Q: Can I see other donors' donation history?
+A: No. Donation history is private. Only donors see their own complete history.
+
+Q: Why is a donor grayed out in the list?
+A: They're waiting to become eligible (haven't reached 90 days yet) and won't
+   receive your blood request notification.
+
+NOTIFICATIONS & SMS
+===================
+
+Q: Will I definitely get an SMS when blood is requested?
+A: You'll get an SMS if:
+   • You have the requested blood type
+   • You're available (didn't turn off notifications)
+   • You waited 90+ days or are a first-time donor
+   • Your phone number is correct
+
+Q: How fast is the notification?
+A: Instantly! SMS is sent as soon as the request is submitted.
+
+Q: Can I disable SMS notifications?
+A: Yes. Turn off your availability status (⭕ Unavailable) from your profile.
+
+Q: I didn't get an SMS. Why?
+A: Possible reasons:
+   • You're not eligible yet (less than 90 days since donation)
+   • Your availability is turned off
+   • You don't have the requested blood type
+   • Check your phone number is correct in your profile
+
+PROFILE & EDITING
+=================
+
+Q: What's the difference between read-only and edit view?
+A: Read-only view (default) shows your profile info nicely formatted. Click
+   "Edit Profile" to make changes. Click "Cancel" to go back to read-only view.
+
+Q: Can I upload a profile picture?
+A: Yes! In Edit Profile mode, click the camera icon on your avatar.
+
+Q: What happens when I save changes?
+A: Your profile updates immediately. Changes are saved to the system.
+
+Q: Can I delete my account?
+A: Contact the admin. Your account can be deactivated if needed.
+
+TROUBLESHOOTING
+===============
+
+Q: I can't log in. What should I do?
+A: • Check your email and password are correct
+   • Wait 24 hours if you just registered (for admin approval)
+   • Contact admin if still having issues
+
+Q: I see an error message. What does it mean?
+A: The error message explains what went wrong. Common issues:
+   • Missing required fields in forms
+   • Invalid phone number format
+   • Duplicate entry (already registered)
+   • Network connection issue
+
+Q: The website looks strange on my phone.
+A: Try:
+   • Refresh the page
+   • Rotate your phone
+   • Use a different browser
+   • Clear browser cache
+
+Q: How do I switch to dark mode?
+A: If available, there's a dark mode toggle in the website settings. The site
+   automatically detects your system preference.
+
+Q: I donated but my profile didn't update.
+A: Your donation updates when you edit your profile and click "Save Changes".
+   The system doesn't track donations automatically - you must add them manually.
+
+CONTACT & SUPPORT
+=================
+
+Q: How do I contact an admin?
+A: Look for contact information on the website homepage or in the footer.
+
+Q: Is my health information safe?
+A: Yes. The system stores your information securely. Only essential details are
+   shared with donors when you request blood.
+
+Q: Can I report a problem with the platform?
+A: Yes. Contact the admin with details about the issue. Be specific about:
+   • What you were doing
+   • What went wrong
+   • When it happened
+   • What device/browser you used
+
+================================================================================
+END OF MANUAL
+================================================================================
+
+For questions not covered here, please contact the platform administrator.
+
+Last updated: 2025-11-27
+Version 3.1 (Fulfilled Feature Added)
+================================================================================

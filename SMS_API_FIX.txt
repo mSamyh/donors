@@ -1,0 +1,25 @@
+=== SMS API ENDPOINT FIX ===
+
+ISSUE FOUND: MsgOwl SMS notifications were not being sent
+
+ROOT CAUSE:
+- Endpoint was: https://rest.msgowl.com/messages/send
+- This endpoint returns 404 NOT FOUND
+- Correct endpoint: https://rest.msgowl.com/messages
+- This endpoint returns 200 OK
+
+TESTING:
+Direct curl test confirmed:
+- https://rest.msgowl.com/messages/send → 404 (BROKEN)
+- https://rest.msgowl.com/messages → Works correctly (FIXED)
+
+SOLUTION:
+Updated Edge Function send-blood-request-sms-msgowl (v4):
+- Changed MSGOWL_API_URL from 'https://rest.msgowl.com/messages/send'
+- To: 'https://rest.msgowl.com/messages'
+
+RESULT:
+SMS notifications should now work correctly when users post blood requests.
+Available donors will receive SMS via MsgOwl API.
+
+DATE FIXED: 2025-11-26

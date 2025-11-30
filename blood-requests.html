@@ -1,0 +1,705 @@
+<!-- CACHE BUST: 20251127-230000-FORCE-REFRESH -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Requests · Kulhudhuffushi Blood Donors</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .requests-container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .requests-container {
+      background: #1a1a1a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    body.dark-mode .header-section {
+      border-bottom-color: #333333;
+    }
+
+    .header-section h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .header-section h1 {
+      color: #f0f0f0;
+    }
+
+    .btn-new-request {
+      background: #dc2626;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-new-request:hover {
+      background: #b91c1c;
+    }
+
+    .request-card {
+      background: #f9fafb;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      margin-bottom: 1rem;
+      border-left: 5px solid #dc2626;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    body.dark-mode .request-card {
+      background: #252525;
+      border-left-color: #ef4444;
+    }
+
+    .request-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+    }
+
+    .request-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .request-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 0;
+    }
+
+    body.dark-mode .request-title {
+      color: #f0f0f0;
+    }
+
+    .urgency-badge {
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .urgency-badge.low {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .urgency-badge.medium {
+      background: #fef3c7;
+      color: #78350f;
+    }
+
+    .urgency-badge.high {
+      background: #fee2e2;
+      color: #7c2d12;
+    }
+
+    .urgency-badge.critical {
+      background: #7c2d12;
+      color: #fecaca;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .request-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .detail {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .detail-label {
+      font-size: 0.85rem;
+      color: #666666;
+      font-weight: 600;
+    }
+
+    body.dark-mode .detail-label {
+      color: #999999;
+    }
+
+    .detail-value {
+      font-size: 1rem;
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+
+    body.dark-mode .detail-value {
+      color: #f0f0f0;
+    }
+
+    .request-reason {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    body.dark-mode .request-reason {
+      border-top-color: #333333;
+    }
+
+    .reason-label {
+      font-size: 0.85rem;
+      color: #666666;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    body.dark-mode .reason-label {
+      color: #999999;
+    }
+
+    .reason-text {
+      font-size: 0.95rem;
+      color: #1a1a1a;
+      line-height: 1.5;
+    }
+
+    body.dark-mode .reason-text {
+      color: #f0f0f0;
+    }
+
+    .request-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e5e7eb;
+      flex-wrap: wrap;
+    }
+
+    body.dark-mode .request-footer {
+      border-top-color: #333333;
+    }
+
+    .request-time {
+      font-size: 0.85rem;
+      color: #999999;
+    }
+
+    .request-status {
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .request-status.open {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .request-status.fulfilled {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .request-status.cancelled {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #666666;
+    }
+
+    body.dark-mode .empty-state {
+      color: #999999;
+    }
+
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .empty-state-text {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-section {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e5e7eb;
+      background: white;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .filter-btn {
+      background: #252525;
+      border-color: #333333;
+      color: #f0f0f0;
+    }
+
+    .filter-btn.active {
+      background: #dc2626;
+      color: white;
+      border-color: #dc2626;
+    }
+
+    .header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .header-nav a {
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .header-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .message {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .message.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .message.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .message.hide {
+      display: none;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #666666;
+    }
+
+
+    .btn-action {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-edit {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .btn-edit:hover {
+      background: #bfdbfe;
+    }
+
+    .btn-delete {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .btn-delete:hover {
+      background: #fecaca;
+    }
+
+    .btn-fulfill {
+      background: #dcfce7;
+      color: #166534;
+      border: 2px solid #16a34a;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .btn-fulfill:hover {
+      background: #bbf7d0;
+      border-color: #15803d;
+    }
+
+    .btn-responses {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .btn-responses:hover {
+      background: #e9d5ff;
+    }
+
+    .btn-respond {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .btn-respond:hover {
+      background: #bbf7d0;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    body.dark-mode .modal-content {
+      background: #1a1a1a;
+      color: #f0f0f0;
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    body.dark-mode .modal-header {
+      border-bottom-color: #333333;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #1a1a1a;
+      font-weight: 700;
+    }
+
+    body.dark-mode .modal-header h2 {
+      color: #f0f0f0;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #999999;
+      padding: 0;
+      transition: color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .modal-close:hover {
+      color: #f0f0f0;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .btn-submit {
+      flex: 1;
+      padding: 0.75rem;
+      background: #dc2626;
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 0.75rem;
+      background: #e5e7eb;
+      color: #1a1a1a;
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    body.dark-mode .btn-cancel {
+      background: #252525;
+      color: #f0f0f0;
+      border-color: #333333;
+    }
+
+    .btn-cancel:hover {
+      background: #d1d5db;
+    }
+
+    body.dark-mode .btn-cancel:hover {
+      background: #333333;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #1a1a1a;
+      font-size: 0.95rem;
+    }
+
+    body.dark-mode .form-group label {
+      color: #f0f0f0;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.75rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      background: white;
+      color: #1a1a1a;
+      font-family: inherit;
+    }
+
+    body.dark-mode .form-group input,
+    body.dark-mode .form-group select,
+    body.dark-mode .form-group textarea {
+      background: #252525;
+      border-color: #333333;
+      color: #f0f0f0;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    .response-item {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    body.dark-mode .response-item {
+      border-bottom-color: #333333;
+    }
+
+    .response-item:last-child {
+      border-bottom: none;
+    }
+
+    .response-status {
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.375rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .response-status.interested {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .response-status.confirmed {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .response-status.rejected {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .btn-small {
+      padding: 0.375rem 0.75rem;
+      border: none;
+      border-radius: 0.375rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-confirm {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .btn-confirm:hover {
+      background: #bbf7d0;
+    }
+
+    .btn-reject {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .btn-reject:hover {
+      background: #fecaca;
+    }
+
+    .responses-list {
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    body.dark-mode .loading {
+      color: #999999;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-section">
+        <img src="assets/images/logo.png" alt="Kulhudhuffushi Blood Donors" class="logo-icon" style="height: 60px; width: auto; object-fit: contain;" />
+        <div class="logo-text">
+          <h1 class="logo-title">Kulhudhuffushi</h1>
+          <p class="logo-tagline">Blood Donors Network</p>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <main class="container">
+    <div class="requests-container">
+      <div class="header-nav">
+        <a href="index.html">Back to Donors</a>
+      </div>
+
+      <div class="header-section">
+        <h1>Blood Requests</h1>
+        <a href="blood-request.html" class="btn-new-request">+ Post Request</a>
+      </div>
+
+      <div id="messageContainer" class="message hide"></div>
+
+      <div class="filter-section">
+        <button class="filter-btn active" data-filter="all">All Requests</button>
+        <button class="filter-btn" data-filter="open">Open</button>
+        <button class="filter-btn" data-filter="fulfilled">Fulfilled</button>
+        <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+      </div>
+
+      <div id="requestsList" class="loading">Loading requests...</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">Built with ❤️ to connect with donors</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js?v=20251127-210000"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/popup-utils.js?v=20251127-210000"></script>
+  <script src="assets/js/blood-requests.js?v=20251127-230000"></script>
+</body>
+</html>
